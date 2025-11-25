@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meme Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="app-header">
+            <div class="brand">
+                <div class="logo-mark">MG</div>
+                <div class="brand-copy">
+                    <p class="eyebrow">Studio toolkit</p>
+                    <h1>Meme Generator</h1>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="ghost-btn" type="button">How it works</button>
+                <button class="primary-btn" type="button">Start fresh</button>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Rapid creation</p>
+                <h2>Design crisp memes with precise positioning.</h2>
+                <p class="lead">Upload an image, drag your headlines exactly where you want them, and export a share-ready PNG in seconds.</p>
+            </div>
+            <ul class="stat-grid">
+                <li>
+                    <span class="stat-value">2</span>
+                    <span class="stat-label">Moveable text layers</span>
+                </li>
+                <li>
+                    <span class="stat-value">100%</span>
+                    <span class="stat-label">Custom colors</span>
+                </li>
+                <li>
+                    <span class="stat-value">4K</span>
+                    <span class="stat-label">Canvas ready</span>
+                </li>
+            </ul>
+        </section>
+
+        <main class="workspace">
+            <section class="creator-panel">
+                <div class="panel-card controls">
+                    <div class="panel-heading">
+                        <p class="eyebrow">Setup</p>
+                        <h3>Source & text</h3>
+                        <p class="muted">Load an image, add your text layers, then fine-tune the styling.</p>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="imageInput">Base image</label>
+                        <input type="file" id="imageInput" accept="image/*">
+                        <div class="template-picker">
+                            <div class="template-picker-header">
+                                <p>...or start from a template</p>
+                                <span>Select any thumbnail to load it instantly.</span>
+                            </div>
+                            <div class="template-grid">
+                                <button type="button" class="template-option" data-src="assets/OIP.png" aria-label="Template 1">
+                                    <img src="assets/OIP.png" alt="Bright meme template">
+                                </button>
+                                <button type="button" class="template-option" data-src="assets/OIP1.png" aria-label="Template 2">
+                                    <img src="assets/OIP1.png" alt="Dark meme template">
+                                </button>
+                                <button type="button" class="template-option" data-src="assets/OIP2.png" aria-label="Template 3">
+                                    <img src="assets/OIP2.png" alt="Neutral meme template">
+                                </button>
+                                <button type="button" class="template-option" data-src="assets/OIP3.png" aria-label="Template 4">
+                                    <img src="assets/OIP3.png" alt="Pattern meme template">
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-grid">
+                        <div class="control-group">
+                            <label for="textInput1">Text layer 1</label>
+                            <input type="text" id="textInput1" placeholder="Enter your headline">
+                        </div>
+                        <div class="control-group">
+                            <label for="textInput2">Text layer 2</label>
+                            <input type="text" id="textInput2" placeholder="Add a punchline">
+                        </div>
+                    </div>
+
+                    <div class="control-group range-group">
+                        <label for="fontSize">Font size <span id="fontSizeValue">40</span>px</label>
+                        <input type="range" id="fontSize" min="20" max="100" value="40">
+                    </div>
+
+                    <div class="color-row">
+                        <div class="control-group">
+                            <label for="fillColor">Fill color</label>
+                            <input type="color" id="fillColor" value="#ffffff">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-card info-card">
+                    <h4>Placement tips</h4>
+                    <p>Type your text in the fields above, then drag each layer on the canvas to position it exactly. Need more space? Resize your browser and the canvas will adapt.</p>
+                    <ul>
+                        <li>Click and hold text to move around.</li>
+                        <li>Use contrasting fill and stroke colors for clarity.</li>
+                        <li>Adjust font size to balance the composition.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="preview-panel">
+                <div class="panel-card preview-card">
+                    <div class="panel-heading">
+                        <p class="eyebrow">Live preview</p>
+                        <h3>Canvas & export</h3>
+                    </div>
+
+                    <div class="canvas-wrapper">
+                        <canvas id="memeCanvas"></canvas>
+                    </div>
+
+                    <div class="action-row">
+                        <div class="helper-text">
+                            <p>When your layout looks right, export the PNG. The download keeps your current canvas size.</p>
+                        </div>
+                        <button id="downloadBtn" class="download-btn">Download meme</button>
+                    </div>
+                </div>
+
+                <div class="panel-card checklist-card">
+                    <h4>Before you share</h4>
+                    <ul>
+                        <li>Confirm both text layers are legible.</li>
+                        <li>Keep important content inside the margins.</li>
+                        <li>Preview on mobile to check sizing.</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
+
